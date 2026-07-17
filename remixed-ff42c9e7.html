@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>leti club — monte seu charm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF2E4;
+    --cream-2:#F4E7D2;
+    --maroon:#7A1F2B;
+    --maroon-deep:#5C1621;
+    --pink:#FF5D9E;
+    --pink-soft:#FFD3E6;
+    --mustard:#F2B705;
+    --navy:#232D5C;
+    --ink:#2A1F1B;
+    --ink-soft:#6B5B53;
+    --line:#E3D2B8;
+    --white:#FFFDF9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:'Space Grotesk',sans-serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px;}
+
+  /* header */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:2px dashed var(--line);margin-bottom:28px;}
+  .logo{font-family:'Fredoka',sans-serif;font-weight:700;font-size:26px;color:var(--maroon);letter-spacing:.5px;display:flex;align-items:center;gap:8px;}
+  .logo .dot{width:9px;height:9px;background:var(--pink);border-radius:50%;display:inline-block;}
+  .tagline{font-size:12.5px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+
+  .hero{margin-bottom:34px;}
+  .hero h1{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 10px;color:var(--ink);}
+  .hero h1 span{color:var(--pink);}
+  .hero p{font-size:15px;color:var(--ink-soft);max-width:520px;margin:0;}
+
+  .layout{display:grid;grid-template-columns:380px 1fr;gap:26px;align-items:start;}
+  @media (max-width:880px){.layout{grid-template-columns:1fr;}}
+
+  /* preview */
+  .preview{position:sticky;top:20px;background:var(--maroon);border-radius:22px;padding:26px 20px 22px;color:var(--white);overflow:hidden;box-shadow:0 18px 40px -18px rgba(90,20,30,.55);}
+  @media (max-width:880px){.preview{position:relative;top:0;}}
+  .preview-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+  .preview-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#FFC9DB;}
+  .preview-stage{position:relative;height:340px;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;}
+  .hook{position:absolute;top:0;left:50%;transform:translateX(-50%);width:34px;height:16px;border:5px solid var(--mustard);border-bottom:none;border-radius:16px 16px 0 0;}
+  .charm-svg{transform-origin:top center;animation:sway 3.4s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));}
+  @keyframes sway{0%,100%{transform:rotate(-3.5deg);}50%{transform:rotate(3.5deg);}}
+  @media (prefers-reduced-motion:reduce){.charm-svg{animation:none;}}
+
+  .price-box{margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;}
+  .price-row{display:flex;justify-content:space-between;font-size:12.5px;color:#F3D7E1;padding:3px 0;font-family:'JetBrains Mono',monospace;}
+  .price-row.total{margin-top:8px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.25);font-size:15px;color:var(--white);font-weight:700;}
+  .price-row.total b{color:var(--mustard);font-size:20px;}
+
+  .cta{width:100%;margin-top:14px;background:var(--pink);color:var(--maroon-deep);border:none;border-radius:12px;padding:14px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15.5px;cursor:pointer;transition:transform .15s ease, background .15s ease;}
+  .cta:hover{background:#ff77ab;transform:translateY(-1px);}
+  .cta:active{transform:translateY(0);}
+  .toast{margin-top:10px;font-size:12.5px;text-align:center;color:#FFE1EC;font-family:'JetBrains Mono',monospace;opacity:0;transition:opacity .25s ease;}
+  .toast.show{opacity:1;}
+
+  /* steps */
+  .step{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;margin-bottom:16px;}
+  .step-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .step-num{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--white);background:var(--navy);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-title{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;}
+  .step-sub{font-size:12.5px;color:var(--ink-soft);margin:-10px 0 14px 38px;}
+
+  .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-left:38px;}
+  .swatch{width:42px;height:42px;border-radius:50%;border:2.5px solid transparent;cursor:pointer;position:relative;transition:transform .12s ease, border-color .12s ease;}
+  .swatch:hover{transform:translateY(-2px);}
+  .swatch.active{border-color:var(--ink);}
+  .swatch.active::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;text-shadow:0 1px 2px rgba(0,0,0,.5);}
+  .swatch-name{font-size:10px;text-align:center;margin-top:5px;color:var(--ink-soft);}
+
+  .ring-opts{display:flex;gap:14px;margin-left:38px;}
+  .ring-card{border:2px solid var(--line);border-radius:14px;padding:14px 20px;text-align:center;cursor:pointer;transition:all .12s ease;background:var(--cream-2);}
+  .ring-card.active{border-color:var(--maroon);background:var(--pink-soft);}
+  .ring-card svg{display:block;margin:0 auto 6px;}
+  .ring-card span{font-size:12px;font-weight:600;}
+
+  .letters-input-row{margin-left:38px;}
+  .letters-input{width:100%;max-width:280px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);background:var(--cream-2);}
+  .letters-input:focus{outline:none;border-color:var(--maroon);}
+  .letters-count{font-size:11.5px;color:var(--ink-soft);margin-top:6px;font-family:'JetBrains Mono',monospace;}
+  .letters-count.warn{color:var(--maroon);font-weight:600;}
+
+  .mode-row{display:flex;gap:8px;margin-top:12px;}
+  .mode-btn{border:1.5px solid var(--line);background:var(--cream-2);border-radius:20px;padding:7px 14px;font-size:12px;font-family:'Space Grotesk',sans-serif;font-weight:600;cursor:pointer;color:var(--ink-soft);}
+  .mode-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+  .pin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-left:38px;}
+  @media (max-width:520px){.pin-grid{grid-template-columns:repeat(3,1fr);}}
+  .pin-card{border:2px solid var(--line);border-radius:14px;padding:12px 6px 10px;text-align:center;cursor:pointer;background:var(--cream-2);transition:all .12s ease;}
+  .pin-card.active{border-color:var(--maroon);background:var(--pink-soft);}
+  .pin-card svg{display:block;margin:0 auto 4px;}
+  .pin-card span{font-size:10.5px;font-weight:600;color:var(--ink);}
+  .pin-note{margin:10px 0 0 38px;font-size:11.5px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;}
+
+  .footnote{text-align:center;font-size:11.5px;color:var(--ink-soft);margin-top:30px;font-family:'JetBrains Mono',monospace;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="logo"><span class="dot"></span>leti club</div>
+    <div class="tagline">protótipo · configurador de charm</div>
+  </div>
+
+  <div class="hero">
+    <h1>monte o seu <span>bag charm</span><br>e veja antes de pedir</h1>
+    <p>escolha a argola, a cor da corda, personalize as letrinhas e o pin — a prévia atualiza em tempo real, do jeitinho que ele vai chegar aí.</p>
+  </div>
+
+  <div class="layout">
+
+    <!-- PREVIEW -->
+    <div class="preview">
+      <div class="preview-top">
+        <div class="preview-label">prévia ao vivo</div>
+        <div class="preview-label" id="charmCode">#LC-0001</div>
+      </div>
+      <div class="preview-stage">
+        <div class="hook"></div>
+        <div id="charmMount"></div>
+      </div>
+
+      <div class="price-box">
+        <div class="price-row"><span>base (até 4 letras + 1 pin)</span><span id="pBase">R$ 34,90</span></div>
+        <div class="price-row" id="rowExtraLetters" style="display:none"><span id="lettersExtraLabel">letras extras</span><span id="pLetters">R$ 0,00</span></div>
+        <div class="price-row" id="rowExtraPins" style="display:none"><span id="pinsExtraLabel">pins extras</span><span id="pPins">R$ 0,00</span></div>
+        <div class="price-row total"><span>total</span><b id="pTotal">R$ 34,90</b></div>
+      </div>
+      <button class="cta" id="ctaBtn">adicionar ao carrinho</button>
+      <div class="toast" id="toast">adicionado! esse seria o próximo passo do pedido ✨</div>
+    </div>
+
+    <!-- STEPS -->
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-head"><div class="step-num">01</div><div class="step-title">escolha a argola</div></div>
+        <div class="ring-opts">
+          <div class="ring-card active" data-ring="prata">
+            <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="#C9CDD3" stroke-width="6"/></svg>
+            <span>prata</span>
+          </div>
+          <div class="ring-card" data-ring="dourado">
+            <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="#D8B25C" stroke-width="6"/></svg>
+            <span>dourado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-num">02</div><div class="step-title">escolha a cor da corda</div></div>
+        <div class="swatches" id="cordSwatches"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-num">03</div><div class="step-title">personalize as letrinhas</div></div>
+        <div class="step-sub">até 4 letras inclusas · letra extra R$ 2,00 cada</div>
+        <div class="letters-input-row">
+          <input type="text" class="letters-input" id="lettersInput" maxlength="10" placeholder="EX: SOFI" value="LETI">
+          <div class="letters-count" id="lettersCount">4 de 4 letras inclusas</div>
+          <div class="mode-row">
+            <button class="mode-btn active" data-mode="mono">cor única</button>
+            <button class="mode-btn" data-mode="rainbow">colorida</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-num">04</div><div class="step-title">escolha seu pin</div></div>
+        <div class="step-sub">1 pin incluso · pin extra R$ 3,00 cada</div>
+        <div class="pin-grid" id="pinGrid"></div>
+        <div class="pin-note" id="pinNote">1 pin selecionado — incluso no valor base</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footnote">protótipo de demonstração — leti club × configurador visual</div>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const CORDS = [
+  {id:'vermelho', name:'vermelho', hex:'#B01E3A', dark:'#7E1226'},
+  {id:'rosa', name:'rosa', hex:'#FF6FA8', dark:'#D24C86'},
+  {id:'marinho', name:'marinho', hex:'#1F2A54', dark:'#12193A'},
+  {id:'laranja', name:'laranja', hex:'#F0782D', dark:'#C25A1B'},
+  {id:'amarelo', name:'amarelo', hex:'#F2C230', dark:'#C99A15'},
+  {id:'roxo', name:'roxo', hex:'#8C5FC9', dark:'#6A3FA0'},
+  {id:'preto', name:'preto', hex:'#262223', dark:'#000000'},
+  {id:'branco', name:'branco', hex:'#F4EEE4', dark:'#CFC5B2'}
+];
+const RAINBOW = ['#FF6FA8','#F2C230','#63C39A','#5FA8E0','#8C5FC9','#F0782D'];
+const LETTER_MONO = '#FFFDF9';
+
+const PINS = [
+  {id:'estrela', name:'estrela'},
+  {id:'coracao', name:'coração'},
+  {id:'flor', name:'flor'},
+  {id:'lacinho', name:'lacinho'},
+  {id:'ursinho', name:'ursinho'},
+  {id:'argola', name:'argolinha'},
+];
+
+let state = {
+  ring: 'prata',
+  cord: 'rosa',
+  letters: 'LETI',
+  letterMode: 'mono',
+  pins: ['estrela']
+};
+
+/* ---------- build swatches ---------- */
+const cordWrap = document.getElementById('cordSwatches');
+CORDS.forEach(c=>{
+  const el = document.createElement('div');
+  el.innerHTML = `<div class="swatch ${c.id===state.cord?'active':''}" data-cord="${c.id}" style="background:${c.hex}"></div><div class="swatch-name">${c.name}</div>`;
+  el.querySelector('.swatch').addEventListener('click', ()=>{ state.cord=c.id; refreshCordUI(); render(); });
+  cordWrap.appendChild(el);
+});
+function refreshCordUI(){
+  document.querySelectorAll('[data-cord]').forEach(s=>s.classList.toggle('active', s.dataset.cord===state.cord));
+}
+
+/* ---------- ring ---------- */
+document.querySelectorAll('.ring-card').forEach(card=>{
+  card.addEventListener('click', ()=>{
+    state.ring = card.dataset.ring;
+    document.querySelectorAll('.ring-card').forEach(c=>c.classList.remove('active'));
+    card.classList.add('active');
+    render();
+  });
+});
+
+/* ---------- letters ---------- */
+const lettersInput = document.getElementById('lettersInput');
+lettersInput.addEventListener('input', ()=>{
+  state.letters = lettersInput.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  render();
+});
+document.querySelectorAll('.mode-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    state.letterMode = btn.dataset.mode;
+    document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  });
+});
+
+/* ---------- pins ---------- */
+function pinIcon(id, color){
+  const c = color || '#2A1F1B';
+  const icons = {
+    estrela: `<path d="M17 3 L20.2 12.2 L30 12.9 L22.4 19.2 L24.9 29 L17 23.4 L9.1 29 L11.6 19.2 L4 12.9 L13.8 12.2 Z" fill="${c}"/>`,
+    coracao: `<path d="M17 29 C6 21 3 15 6 10.5 C8.4 7 13.5 7 17 12 C20.5 7 25.6 7 28 10.5 C31 15 28 21 17 29 Z" fill="${c}"/>`,
+    flor: `<g fill="${c}"><circle cx="17" cy="8" r="5.5"/><circle cx="17" cy="26" r="5.5"/><circle cx="8" cy="17" r="5.5"/><circle cx="26" cy="17" r="5.5"/><circle cx="17" cy="17" r="4.5" fill="#F2C230"/></g>`,
+    lacinho: `<path d="M17 17 L5 9 C4 13 4 21 5 25 Z M17 17 L29 9 C30 13 30 21 29 25 Z" fill="${c}"/><circle cx="17" cy="17" r="3.4" fill="#F2C230"/>`,
+    ursinho: `<g fill="${c}"><circle cx="9" cy="9" r="4"/><circle cx="25" cy="9" r="4"/><circle cx="17" cy="18" r="10.5"/></g><circle cx="17" cy="19" r="4" fill="#fff" opacity=".35"/>`,
+    argola: `<circle cx="17" cy="17" r="10" fill="none" stroke="${c}" stroke-width="5"/>`
+  };
+  return icons[id] || icons.estrela;
+}
+const pinGrid = document.getElementById('pinGrid');
+PINS.forEach(p=>{
+  const card = document.createElement('div');
+  card.className = 'pin-card' + (state.pins.includes(p.id) ? ' active' : '');
+  card.dataset.pin = p.id;
+  card.innerHTML = `<svg width="34" height="34" viewBox="0 0 34 34">${pinIcon(p.id, RAINBOW[PINS.indexOf(p)%RAINBOW.length])}</svg><span>${p.name}</span>`;
+  card.addEventListener('click', ()=>{
+    const i = state.pins.indexOf(p.id);
+    if(i>-1){ state.pins.splice(i,1); } else { state.pins.push(p.id); }
+    card.classList.toggle('active');
+    render();
+  });
+  pinGrid.appendChild(card);
+});
+
+/* ---------- charm SVG render ---------- */
+function buildCharmSVG(){
+  const cord = CORDS.find(c=>c.id===state.cord) || CORDS[1];
+  const ringColor = state.ring==='dourado' ? '#D8B25C' : '#C9CDD3';
+  const letters = (state.letters || '').slice(0,10).split('');
+  const n = letters.length;
+  const beadSize = 34;
+  const startY = 90;
+  const gap = 30;
+  const totalH = n>0 ? startY + n*gap + 90 : startY + 90;
+  const cx = 100;
+
+  let beadsSVG = '';
+  letters.forEach((ch,i)=>{
+    const y = startY + i*gap;
+    const rot = (i%2===0? -5: 5);
+    const letterColor = state.letterMode==='rainbow' ? RAINBOW[i%RAINBOW.length] : LETTER_MONO;
+    const textColor = state.letterMode==='rainbow' ? '#241C1A' : cord.dark;
+    beadsSVG += `
+      <g transform="translate(${cx},${y}) rotate(${rot})">
+        <rect x="-19" y="-16" width="38" height="32" rx="9" fill="${letterColor}" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>
+        <text x="0" y="7" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="${textColor}">${ch}</text>
+      </g>`;
+  });
+
+  const tailTopY = startY + n*gap + (n>0? 4 : -20);
+  const tailBottomY = tailTopY + 70;
+
+  // pin(s) chain, offset to the right of the strand
+  let pinsSVG = '';
+  state.pins.forEach((pid, idx)=>{
+    const px = cx + 46 + idx*40;
+    const py = 78;
+    const chainLen = 34;
+    let chainDots = '';
+    for(let d=0; d<5; d++){
+      chainDots += `<circle cx="${cx+15}" cy="${py-30+d*(chainLen/5)}" r="2" fill="#DDD" />`;
+    }
+    pinsSVG += `
+      <line x1="${cx+15}" y1="${py-30}" x2="${px}" y2="${py+6}" stroke="#D9D9D9" stroke-width="2"/>
+      <g transform="translate(${px-17},${py-10}) scale(0.95)">${pinIcon(pid, RAINBOW[PINS.findIndex(p=>p.id===pid)%RAINBOW.length])}</g>`;
+  });
+
+  return `
+  <svg class="charm-svg" width="200" height="${totalH}" viewBox="0 0 200 ${totalH}" xmlns="http://www.w3.org/2000/svg">
+    <!-- ring -->
+    <circle cx="${cx}" cy="26" r="16" fill="none" stroke="${ringColor}" stroke-width="6"/>
+    <!-- knot below ring -->
+    <ellipse cx="${cx}" cy="46" rx="9" ry="7" fill="${cord.dark}"/>
+    <!-- cord strand (double line for twist look) -->
+    <path d="M ${cx-4} 50 C ${cx-8} 65, ${cx-4} 75, ${cx} ${tailTopY}" stroke="${cord.hex}" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M ${cx-4} 50 C ${cx-8} 65, ${cx-4} 75, ${cx} ${tailTopY}" stroke="${cord.dark}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".4"/>
+
+    ${pinsSVG}
+    ${beadsSVG}
+
+    <!-- split tails -->
+    <path d="M ${cx} ${tailTopY} C ${cx-4} ${tailTopY+20}, ${cx-16} ${tailTopY+35}, ${cx-16} ${tailBottomY}" stroke="${cord.hex}" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M ${cx} ${tailTopY} C ${cx+4} ${tailTopY+20}, ${cx+16} ${tailTopY+35}, ${cx+16} ${tailBottomY}" stroke="${cord.hex}" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="${cx-16}" cy="${tailBottomY+6}" r="7" fill="${cord.dark}"/>
+    <circle cx="${cx+16}" cy="${tailBottomY+6}" r="7" fill="${cord.dark}"/>
+    <ellipse cx="${cx-16}" cy="${tailBottomY+20}" rx="4.5" ry="6" fill="${cord.dark}"/>
+    <ellipse cx="${cx+16}" cy="${tailBottomY+20}" rx="4.5" ry="6" fill="${cord.dark}"/>
+  </svg>`;
+}
+
+/* ---------- price ---------- */
+function fmt(v){ return 'R$ ' + v.toFixed(2).replace('.',','); }
+
+function render(){
+  document.getElementById('charmMount').innerHTML = buildCharmSVG();
+
+  const n = state.letters.length;
+  const extraLetters = Math.max(0, n-4);
+  const extraPins = Math.max(0, state.pins.length-1);
+  const base = 34.90;
+  const lettersCost = extraLetters*2;
+  const pinsCost = extraPins*3;
+  const total = base + lettersCost + pinsCost;
+
+  document.getElementById('lettersCount').textContent = n<=4
+    ? `${n} de 4 letras inclusas`
+    : `4 inclusas + ${extraLetters} extra${extraLetters>1?'s':''}`;
+  document.getElementById('lettersCount').classList.toggle('warn', n>4);
+
+  const rowL = document.getElementById('rowExtraLetters');
+  if(extraLetters>0){
+    rowL.style.display='flex';
+    document.getElementById('lettersExtraLabel').textContent = `${extraLetters} letra${extraLetters>1?'s':''} extra${extraLetters>1?'s':''}`;
+    document.getElementById('pLetters').textContent = fmt(lettersCost);
+  } else { rowL.style.display='none'; }
+
+  const rowP = document.getElementById('rowExtraPins');
+  if(extraPins>0){
+    rowP.style.display='flex';
+    document.getElementById('pinsExtraLabel').textContent = `${extraPins} pin${extraPins>1?'s':''} extra${extraPins>1?'s':''}`;
+    document.getElementById('pPins').textContent = fmt(pinsCost);
+  } else { rowP.style.display='none'; }
+
+  document.getElementById('pTotal').textContent = fmt(total);
+
+  document.getElementById('pinNote').textContent = state.pins.length<=1
+    ? '1 pin selecionado — incluso no valor base'
+    : `${state.pins.length} pins selecionados — ${extraPins} extra${extraPins>1?'s':''}`;
+}
+
+document.getElementById('ctaBtn').addEventListener('click', ()=>{
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 2600);
+});
+
+render();
+</script>
+</body>
+</html>
